@@ -1,0 +1,58 @@
+[tool.poetry]
+name = "py-learning"
+version = "0.1.0"
+description = ""
+authors = ["songyang <syang2501@outlook.com>"]
+readme = "README.md"
+#disallow_any_generics = true
+
+[tool.poetry.dependencies]
+python = "^3.13"
+mysql-connector-python = "^9.5.0"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "mypy (>=1.18.2,<2.0.0)",
+    "pre-commit (>=4.4.0,<5.0.0)"
+]
+
+[tool.mypy]
+# ------------------------------------
+# ⬇️ 全局配置 (直接放在 [tool.mypy] 下) ⬇️
+# ------------------------------------
+# 启用命名空间包支持
+namespace_packages = true
+explicit_package_bases = true # 与命令行参数 --explicit-package-bases 效果相同
+# 1. 告诉 Mypy 在哪里查找包。
+# '.' 代表项目根目录，这是解决路径冲突的关键一步。
+mypy_path = ["./"]
+
+# 2. 排除不必要的检查目录
+exclude = [
+    ".venv/",
+    ".mypy_cache/",
+    "tests/",
+    "src/"
+]
+
+# 3. 设置全局严格性（可选）
+ignore_missing_imports = true
+python_version = "3.13" # 假设您使用的是 3.13
+
+# ------------------------------------
+# ⬇️ 包/模块特定配置 (作为列表放在 [[tool.mypy.overrides]] 下) ⬇️
+# ------------------------------------
+
+[[tool.mypy.overrides]]
+# 针对 src 包内的所有模块（使用 .* 匹配子模块）
+# 您的顶层包名为 src，所以这里应为 "src.*"
+module = "py_learning.*"
+
+# 开启严格性检查
+#disallow_untyped_defs = true   # 要求所有函数都带类型提示
+#disallow_any_unimported = true # 禁止使用 Any 类型

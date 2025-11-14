@@ -1,0 +1,23 @@
+# .pre-commit-config.yaml
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.4.0 # 使用最新的稳定版本
+    hooks:
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+  # 使用 Mypy hook
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.5.1 # Mypy 版本
+    hooks:
+      - id: mypy
+        name: mypy
+        entry: mypy
+        language: python
+        # 移除或将 args 设为空列表
+        args: []
+        # 或者直接删除 args 这一行
+        files: \.(py|pyi)$
+        types: [python]
+        require_serial: true
